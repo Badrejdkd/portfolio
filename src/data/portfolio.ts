@@ -11,13 +11,12 @@ export const profile = {
   tagline:
     "Je conçois des systèmes de données et d'IA prêts pour la production — du pipeline ML au produit full-stack.",
   location: "Casablanca, Maroc",
-  status: "Disponible pour missions & stage PFA",
   email: "badre.elmouden04@gmail.com",
   phone: "+212 684 388 341",
   photo: "/images/profile/badre.png",
   socials: {
     github: "https://github.com/Badrejdkd",
-    linkedin: "https://www.linkedin.com/in/badre-elmouden",
+    linkedin: "https://www.linkedin.com/in/badre-elmouden-2a1254297/",
     email: "mailto:badre.elmouden04@gmail.com",
   },
   // Petites statistiques affichées dans le hero

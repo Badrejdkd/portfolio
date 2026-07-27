@@ -5,7 +5,6 @@ import { MapPinIcon, AwardIcon, MailIcon, PhoneIcon, FileTextIcon, UserIcon } fr
 
 const leftInfo = [
   { icon: MapPinIcon, label: "Localisation", value: profile.location },
-  { icon: UserIcon, label: "Disponibilité", value: profile.status },
   { icon: MailIcon, label: "Email", value: profile.email },
   { icon: PhoneIcon, label: "Téléphone", value: profile.phone },
 ];

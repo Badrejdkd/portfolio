@@ -123,12 +123,6 @@ export default function Sidebar() {
             ))}
           </ul>
         </nav>
-
-        <div className="mt-8 rounded-lg border border-border-soft bg-surface-2 px-4 py-3 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            {profile.status}
-          </p>
-        </div>
       </aside>
     </>
   );
