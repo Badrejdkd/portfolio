@@ -22,7 +22,7 @@ export const profile = {
   // Petites statistiques affichées dans le hero
   stats: [
     { value: "15+", label: "projets Data & IA livrés" },
-    { value: "3", label: "expériences en entreprise" },
+    { value: "2", label: "expériences en entreprise" },
     { value: "7", label: "certifications" },
   ],
 };
