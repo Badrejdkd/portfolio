@@ -4,7 +4,7 @@ import { useState } from "react";
 import { profile } from "@/data/portfolio";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
-import { MapPinIcon, PhoneIcon, MailIcon, ArrowIcon } from "./icons";
+import { MapPinIcon, PhoneIcon, MailIcon, ArrowIcon, WhatsAppIcon } from "./icons";
 
 const infoBoxes = [
   { icon: MapPinIcon, label: "Adresse", value: profile.location },
@@ -12,16 +12,30 @@ const infoBoxes = [
   { icon: MailIcon, label: "Email", value: profile.email },
 ];
 
+const whatsappNumber = profile.phone.replace(/[^\d]/g, "");
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
-    const body = `De : ${form.name} (${form.email})%0D%0A%0D%0A${form.message}`;
+    const lines = [
+      `Nom : ${form.name}`,
+      `Email : ${form.email}`,
+      form.subject ? `Sujet : ${form.subject}` : null,
+      "",
+      form.message,
+    ].filter((l) => l !== null);
+    const text = encodeURIComponent(lines.join("\n"));
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+  };
+
+  const handleEmail = () => {
     const subject = form.subject || `Contact depuis le portfolio — ${form.name}`;
+    const body = `De : ${form.name} (${form.email})\n\n${form.message}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
       subject
-    )}&body=${body}`;
+    )}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -53,7 +67,7 @@ export default function Contact() {
         </div>
 
         <Reveal delay={200}>
-          <form onSubmit={handleSubmit} className="card mt-8 p-6 md:p-8">
+          <form onSubmit={handleWhatsApp} className="card mt-8 p-6 md:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-muted">Nom</label>
@@ -98,13 +112,28 @@ export default function Contact() {
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-mono text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
-            >
-              Envoyer le message
-              <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-mono text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Envoyer sur WhatsApp
+                <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <button
+                type="button"
+                onClick={handleEmail}
+                className="group inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-mono text-sm text-ink transition-colors hover:border-gold-dim hover:text-gold"
+              >
+                <MailIcon className="h-4 w-4" />
+                Envoyer par email
+                <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
+            <p className="mt-3 text-xs text-muted">
+              WhatsApp ouvre une conversation pré-remplie ; Email ouvre ton client de messagerie.
+            </p>
           </form>
         </Reveal>
       </div>
