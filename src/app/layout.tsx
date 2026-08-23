@@ -25,6 +25,8 @@ const mono = localFont({
   weight: "100 800",
 });
 
+const siteUrl = "https://badre-elmouden.vercel.app";
+
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
   description: profile.tagline,
@@ -38,13 +40,45 @@ export const metadata: Metadata = {
     "Casablanca",
   ],
   authors: [{ name: profile.name }],
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: `${profile.name} — ${profile.role}`,
     description: profile.tagline,
     type: "website",
     locale: "fr_FR",
+    url: siteUrl,
+    siteName: `${profile.name} — Portfolio`,
+    images: [profile.photo],
   },
-  metadataBase: new URL("https://example.com"),
+  twitter: {
+    card: "summary",
+    title: `${profile.name} — ${profile.role}`,
+    description: profile.tagline,
+    images: [profile.photo],
+  },
+  // Colle ici le code fourni par Google Search Console
+  // (Paramètres > Vérification de la propriété > balise HTML) :
+  // verification: { google: "TON_CODE_DE_VERIFICATION" },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.tagline,
+  url: siteUrl,
+  image: `${siteUrl}${profile.photo}`,
+  email: profile.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Casablanca",
+    addressCountry: "MA",
+  },
+  sameAs: [profile.socials.github, profile.socials.linkedin],
 };
 
 export default function RootLayout({
@@ -54,6 +88,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
